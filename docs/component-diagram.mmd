@@ -1,0 +1,31 @@
+flowchart LR
+  subgraph Pages["HTML pages (semantic markup, data-i18n keys only)"]
+    IDX[index.html]; EDU[education.html]; PRJ[projects.html]; LIFE[life.html]; CON[contact.html]; NF[404.html]
+  end
+  subgraph JS["assets/js"]
+    I18N["i18n.js<br/>I18N {kk, ru, en}"]
+    APP["app.js"]
+    subgraph Modules["app.js functions"]
+      LAY["buildHeader / buildFooter / buildBackground"]
+      LANG["detectLang / applyLang / setLang"]
+      THEME["toggleTheme"]
+      CAR["initCarousels / initPanelSwipes"]
+      LB["initLightbox"]
+      FORM["initForm (validation + mailto)"]
+      REV["initReveal / initCards"]
+    end
+  end
+  CSS["assets/css/style.css<br/>tokens, dark/light theme, layout"]
+  IMG["assets/img/*.jpg<br/>(EXIF stripped, badges blurred)"]
+  HT[".htaccess<br/>HTTPS, 404, UTF-8"]
+  ST[("localStorage<br/>lang, theme")]
+  Pages --> CSS
+  Pages --> I18N
+  Pages --> APP
+  APP --> Modules
+  LANG --> I18N
+  LANG --> ST
+  THEME --> ST
+  CAR --> IMG
+  LB --> IMG
+  HT -. serves .-> Pages

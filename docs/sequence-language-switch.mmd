@@ -1,0 +1,20 @@
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser (page)
+  participant A as app.js
+  participant I as i18n.js (I18N)
+  participant S as localStorage
+  V->>B: Opens education.html?lang=kk
+  B->>A: Run script
+  A->>A: detectLang(): URL param → storage → navigator → "en"
+  A->>I: t(key) for every [data-i18n]
+  I-->>A: Kazakh strings
+  A->>B: Set html lang=kk, page title, meta description, alt texts
+  V->>B: Clicks "РУС"
+  B->>A: setLang("ru")
+  A->>S: setItem("lang","ru") (wrapped in try/catch)
+  A->>B: history.replaceState(?lang=ru)
+  A->>I: t(key) for all elements
+  A->>B: Re-render texts, add ?lang=ru to internal links
+  V->>B: Clicks "Projects"
+  B->>A: projects.html?lang=ru loads in Russian
